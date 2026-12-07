@@ -197,6 +197,14 @@ select.ib option{background:var(--panel);color:var(--text)}
 .arc-reactor .tile::before,.arc-reactor .a{border-color:#e23b35}
 .arc-reactor .a{border-left-color:#e23b35}
 .arc-reactor .u{border-color:#9b412b}
+.triangle-theme{--bg:#080b1b;--panel:#101630;--line:#384b91;--accent:#8feaff;--text:#e5f7ff;--dim:#99b4d8;--me:#172342;color-scheme:dark}
+.triangle-theme body{background:radial-gradient(ellipse at 50% 34%,#172b53 0,#0c1025 52%,var(--bg) 80%)}
+.triangle-theme body::before{background-image:linear-gradient(rgba(143,234,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(143,234,255,.09) 1px,transparent 1px);background-size:38px 38px}
+.triangle-theme #aur i:nth-child(1){background:#526bff}
+.triangle-theme #aur i:nth-child(2){background:#20c6dc}
+.triangle-theme #aur i:nth-child(3){background:#a98bff}
+.triangle-theme .a{border-left-color:#8feaff}
+.triangle-theme .u{border-color:#596cc5}
 #bootlog{margin:0;min-height:104px;text-align:left;font-size:12px;line-height:1.6;color:var(--accent)}
 .tile{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel));backdrop-filter:blur(6px)}
 .tile::before,.tile::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--accent)}
@@ -229,6 +237,12 @@ textarea:focus{outline:2px solid var(--accent)}
 .b{background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:0 16px;font-weight:700}
 .b:disabled{opacity:.5}
 #mic{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.triangle-theme .hud i{border-radius:0;clip-path:polygon(50% 2%,98% 94%,2% 94%);filter:drop-shadow(0 0 8px #8feaff)}
+.triangle-theme .hud i:nth-child(1){inset:0;border:2px dashed #8feaff;opacity:.95;background:linear-gradient(155deg,rgba(143,234,255,.2),transparent 52%);-webkit-mask:none;mask:none}
+.triangle-theme .hud i:nth-child(2){inset:13%;border:3px solid #a98bff;opacity:.95;background:linear-gradient(25deg,rgba(82,107,255,.2),transparent 60%);-webkit-mask:none;mask:none}
+.triangle-theme .hud i:nth-child(3){inset:28%;border:3px dotted #20c6dc;background:transparent}
+.triangle-theme .hud b{width:28%;border-radius:0;clip-path:polygon(50% 3%,97% 93%,3% 93%);background:radial-gradient(circle at 50% 42%,#fff 0 8%,#bdfaff 18%,#52d5ef 36%,#3b5fd2 64%,rgba(36,55,140,.45) 76%,transparent 80%);box-shadow:0 0 26px #8feaff,0 0 70px rgba(82,107,255,.85)}
+.triangle-theme .hud b::after{inset:-36%;border:2px solid #a98bff;border-radius:0;clip-path:polygon(50% 3%,97% 93%,3% 93%);box-shadow:0 0 14px #8feaff,0 0 34px rgba(169,139,255,.8)}
 </style>
 </head>
 <body>
@@ -247,7 +261,7 @@ textarea:focus{outline:2px solid var(--accent)}
 <header><h1>J.A.R.V.I.S.</h1><span id="fps"></span><button class="ib" id="setBtn">Settings</button><button class="ib" id="histBtn">History</button><button class="ib" id="homeBtn" hidden>Home</button><select class="ib" id="voiceSel" title="Choose voice"></select><button class="ib" id="voiceBtn">Voice: On</button></header>
 <div id="cm" hidden><div class="card"><strong style="letter-spacing:.2em;color:var(--accent)">MY CLASSES</strong><div id="clist"></div><label for="cn">CLASS NAME</label><input id="cn" maxlength="40" placeholder="e.g. Biology 101"><label for="cnotes">NOTES FOR JARVIS (OPTIONAL)</label><textarea id="cnotes" maxlength="800" placeholder="Topics, teacher, exam dates, textbook, what you struggle with..."></textarea><div class="crow"><button class="b" id="cadd" style="padding:10px 16px">Add class</button><button class="ib" id="cclose">Done</button></div></div></div>
 <div id="talk" hidden><button class="ib" id="tclose" style="position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px">End</button><div class="hud" id="torb" style="cursor:pointer;width:min(300px,70vw)" title="Tap to interrupt or resume"><i></i><i></i><i></i><b></b><canvas id="spikes2"></canvas></div><div id="tstat">STANDBY</div><div id="tsub"></div><div id="tyou"></div><div id="ttxt"></div><div id="tbot"></div></div>
-<div id="sm" hidden><div class="card"><strong style="letter-spacing:.2em;color:var(--accent)">SETTINGS</strong><label for="an">ASSISTANT NAME</label><input id="an" maxlength="20" placeholder="Jarvis"><label>COLOUR</label><div class="sw" id="sw"></div><div class="crow"><label for="ac" style="flex:none">CUSTOM</label><input type="color" id="ac" style="width:80px;height:36px;padding:2px"></div><div class="crow"><label for="themeSel" style="flex:1">VISUAL THEME</label><select id="themeSel" class="ib" style="max-width:none"><option value="classic">Classic HUD</option><option value="arc">Iron Man Arc Reactor</option></select></div><div class="crow"><input type="checkbox" id="musicOn" style="width:auto;flex:none"><label for="musicOn" style="flex:1">CHILL AMBIENT MUSIC</label></div><div id="musicStatus" style="font-size:12px;color:var(--dim)">Soft synthesized tones; no audio is downloaded.</div><div class="crow"><input type="checkbox" id="ultraOn" style="width:auto;flex:none"><label for="ultraOn" style="flex:1">ULTRA 4K RENDER (2160P)</label></div>
+<div id="sm" hidden><div class="card"><strong style="letter-spacing:.2em;color:var(--accent)">SETTINGS</strong><label for="an">ASSISTANT NAME</label><input id="an" maxlength="20" placeholder="Jarvis"><label>COLOUR</label><div class="sw" id="sw"></div><div class="crow"><label for="ac" style="flex:none">CUSTOM</label><input type="color" id="ac" style="width:80px;height:36px;padding:2px"></div><div class="crow"><label for="themeSel" style="flex:1">VISUAL THEME</label><select id="themeSel" class="ib" style="max-width:none"><option value="classic">Classic HUD</option><option value="arc">Iron Man Arc Reactor</option><option value="triangle">Triangular HUD</option></select></div><div class="crow"><input type="checkbox" id="musicOn" style="width:auto;flex:none"><label for="musicOn" style="flex:1">CHILL AMBIENT MUSIC</label></div><div id="musicStatus" style="font-size:12px;color:var(--dim)">Soft synthesized tones; no audio is downloaded.</div><div class="crow"><input type="checkbox" id="ultraOn" style="width:auto;flex:none"><label for="ultraOn" style="flex:1">ULTRA 4K RENDER (2160P)</label></div>
 <div class="crow"><input type="checkbox" id="catOn" style="width:auto;flex:none"><label for="catOn" style="flex:1">CUSTOM CROSSHAIR</label></div>
 <div class="crow"><label for="curStyle" style="flex:none">STYLE</label><select id="curStyle" class="ib" style="flex:1;max-width:none"><option value="cat">Cat</option><option value="ret">Red and gold reticle</option></select></div>
 <div class="crow"><button class="ib" id="sreset">Reset</button><button class="b" id="sclose" style="padding:10px 16px">Done</button></div></div></div>
@@ -321,13 +335,14 @@ function say(txt){if(!voiceOn||!("speechSynthesis" in window))return;try{speechS
 
 /* ---------- settings ---------- */
 var DEF_NAME="Jarvis",DEF_COL="#38d3ff",AN=DEF_NAME,AC=null,THEME="classic",musicOn=false,SWC=["#38d3ff","#ffb81c","#ff4d4d","#3dff9a","#b08cff","#ff6fb5","#ff8a3d"];
-try{var sv=JSON.parse(localStorage.getItem("jarvis-settings")||"{}");if(sv.name)AN=String(sv.name).slice(0,20);if(/^#[0-9a-f]{6}$/i.test(sv.color||""))AC=sv.color;if(sv.theme==="arc")THEME="arc";musicOn=sv.music===true}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("jarvis-settings")||"{}");if(sv.name)AN=String(sv.name).slice(0,20);if(/^#[0-9a-f]{6}$/i.test(sv.color||""))AC=sv.color;if(sv.theme==="arc"||sv.theme==="triangle")THEME=sv.theme;musicOn=sv.music===true}catch(e){}
 function disp(){return AN===DEF_NAME?"J.A.R.V.I.S.":AN.toUpperCase()}
 function saveSet(){try{localStorage.setItem("jarvis-settings",JSON.stringify({name:AN===DEF_NAME?"":AN,color:AC,theme:THEME,music:musicOn}))}catch(e){}}
 function applySet(){
   var r=document.documentElement.style,d=disp();
   document.documentElement.classList.toggle("arc-reactor",THEME==="arc");
-  if(AC&&THEME!=="arc"){r.setProperty("--accent",AC);r.setProperty("--line","color-mix(in srgb,"+AC+" 45%,var(--bg))")}else{r.removeProperty("--accent");r.removeProperty("--line")}
+  document.documentElement.classList.toggle("triangle-theme",THEME==="triangle");
+  if(AC&&THEME==="classic"){r.setProperty("--accent",AC);r.setProperty("--line","color-mix(in srgb,"+AC+" 45%,var(--bg))")}else{r.removeProperty("--accent");r.removeProperty("--line")}
   document.title=d+" Study Assistant";
   document.querySelector("header h1").textContent=d;
   $("bname").textContent=d;
