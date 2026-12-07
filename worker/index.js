@@ -87,14 +87,14 @@ export default {
     const allowedOrigin = env.ALLOWED_ORIGIN;
 
     if (url.pathname === "/health" && request.method === "GET") {
-      return jsonResponse({ ok: true, configured: Boolean(env.ANTHROPIC_API_KEY) }, 200, origin === allowedOrigin ? origin : null);
+      return jsonResponse({ ok: true, configured: Boolean(env.AI) }, 200, origin === allowedOrigin ? origin : null);
     }
 
     if (url.pathname !== "/api/chat") return jsonResponse({ error: "Not found." }, 404, null);
     if (origin !== allowedOrigin) return jsonResponse({ error: "Origin is not allowed." }, 403, null);
     if (request.method === "OPTIONS") return jsonResponse({}, 204, origin);
     if (request.method !== "POST") return jsonResponse({ error: "Method not allowed." }, 405, origin);
-    if (!env.ANTHROPIC_API_KEY) return jsonResponse({ error: "The AI backend is not configured yet." }, 503, origin);
+    if (!env.AI || typeof env.AI.run !== "function") return jsonResponse({ error: "Cloudflare Workers AI is not enabled for this Worker." }, 503, origin);
 
     const contentLength = Number(request.headers.get("Content-Length") || 0);
     if (contentLength > 100_000) return jsonResponse({ error: "Request is too large." }, 413, origin);
@@ -111,44 +111,20 @@ export default {
       return jsonResponse({ error: "Send up to 16 non-empty user and assistant messages, with a user message last." }, 400, origin);
     }
 
-    let upstream;
-    try {
-      upstream = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "anthropic-version": "2023-06-01",
-          "x-api-key": env.ANTHROPIC_API_KEY
-        },
-        body: JSON.stringify({
-          model: "claude-haiku-5-5",
-          max_tokens: 800,
-          system: buildSystemPrompt(body),
-          messages: body.messages
-        })
-      });
-    } catch {
-      return jsonResponse({ error: "Could not connect to the AI service. Please try again." }, 502, origin);
-    }
-
-    if (!upstream.ok) {
-      const status = upstream.status === 429 ? 429 : 502;
-      return jsonResponse({
-        error: upstream.status === 429
-          ? "The AI service is busy. Please wait a moment and try again."
-          : "The AI service could not answer. Check the backend configuration and try again."
-      }, status, origin);
-    }
-
     let result;
     try {
-      result = await upstream.json();
+      result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+        messages: [
+          { role: "system", content: buildSystemPrompt(body) },
+          ...body.messages
+        ],
+        max_tokens: 800,
+        temperature: 0.6
+      });
     } catch {
-      return jsonResponse({ error: "The AI service returned an invalid response." }, 502, origin);
+      return jsonResponse({ error: "Cloudflare AI could not answer. Check your Workers AI availability and try again." }, 502, origin);
     }
-    const text = Array.isArray(result.content)
-      ? result.content.filter((part) => part.type === "text").map((part) => part.text).join("").trim()
-      : "";
+    const text = typeof result === "string" ? result.trim() : typeof result.response === "string" ? result.response.trim() : "";
     if (!text) return jsonResponse({ error: "The AI service returned an empty answer. Please try again." }, 502, origin);
     return jsonResponse({ text }, 200, origin);
   }

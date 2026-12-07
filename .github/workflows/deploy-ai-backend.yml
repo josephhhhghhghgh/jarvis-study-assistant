@@ -44,17 +44,13 @@ jobs:
             exit 1
           fi
 
-      - name: Deploy Worker and save Anthropic API secret
+      - name: Deploy Cloudflare AI Worker
         id: worker
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
-          secrets: |
-            ANTHROPIC_API_KEY
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Configure the website to use the Worker
         env:

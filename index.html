@@ -355,6 +355,7 @@ function score(v){
   return s
 }
 function pickVoice(){
+  if(!("speechSynthesis" in window)){$("voiceSel").hidden=true;voice=null;return}
   var v=speechSynthesis.getVoices().filter(function(x){return score(x)>=0});
   v.sort(function(a,b){return score(b)-score(a)});
   voice=chosen&&v.indexOf(chosen)>=0?chosen:v[0]||null;
@@ -734,7 +735,7 @@ var aiConfigReady=(async function(){
     var configResponse=await fetch("./api-config.json?v="+Date.now(),{cache:"no-store"});
     if(!configResponse.ok)throw new Error("Could not load AI backend settings.");
     var config=await configResponse.json();
-    if(!config.url){aiConfigError="AI answers are not enabled yet. The site owner must configure the backend secrets and run the Deploy AI backend workflow.";return false}
+    if(!config.url){aiConfigError="AI answers are not enabled yet. The site owner must configure Cloudflare deployment credentials and run the Deploy AI backend workflow.";return false}
     var endpoint=new URL(config.url,location.href);
     if(endpoint.protocol!=="https:"||!endpoint.hostname.endsWith(".workers.dev")||!endpoint.pathname.endsWith("/api/chat"))throw new Error("AI backend URL is invalid.");
     aiEndpoint=endpoint.href;return true

@@ -19,43 +19,52 @@ test("chat rejects other origins", async () => {
     method: "POST",
     headers: { Origin: "https://example.com", "Content-Type": "application/json" },
     body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
-  }), { ALLOWED_ORIGIN: origin, ANTHROPIC_API_KEY: "test-key" });
+  }), { ALLOWED_ORIGIN: origin, AI: { run: async () => ({ response: "Hello" }) } });
 
   assert.equal(response.status, 403);
 });
 
-test("chat forwards Arabic mode to Claude and returns its answer", async () => {
-  const originalFetch = globalThis.fetch;
-  let upstreamBody;
-  globalThis.fetch = async (_url, options) => {
-    upstreamBody = JSON.parse(options.body);
-    return new Response(JSON.stringify({ content: [{ type: "text", text: "مرحباً! كيف يمكنني مساعدتك؟" }] }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" }
-    });
-  };
+test("chat sends Arabic prompts to Workers AI and returns its answer", async () => {
+  let model;
+  let input;
+  const response = await worker.fetch(new Request("https://api.example.com/api/chat", {
+    method: "POST",
+    headers: {
+      Origin: origin,
+      "Content-Type": "application/json",
+      "CF-Connecting-IP": "192.0.2.10"
+    },
+    body: JSON.stringify({
+      mode: "Explain",
+      language: "ar",
+      talk: true,
+      messages: [{ role: "user", content: "اشرح الجاذبية" }]
+    })
+  }), {
+    ALLOWED_ORIGIN: origin,
+    AI: {
+      run: async (selectedModel, options) => {
+        model = selectedModel;
+        input = options;
+        return { response: "مرحباً! كيف يمكنني مساعدتك؟" };
+      }
+    }
+  });
 
-  try {
-    const response = await worker.fetch(new Request("https://api.example.com/api/chat", {
-      method: "POST",
-      headers: {
-        Origin: origin,
-        "Content-Type": "application/json",
-        "CF-Connecting-IP": "192.0.2.10"
-      },
-      body: JSON.stringify({
-        mode: "Explain",
-        language: "ar",
-        talk: true,
-        messages: [{ role: "user", content: "اشرح الجاذبية" }]
-      })
-    }), { ALLOWED_ORIGIN: origin, ANTHROPIC_API_KEY: "test-key" });
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).text, "مرحباً! كيف يمكنني مساعدتك؟");
+  assert.equal(model, "@cf/meta/llama-3.1-8b-instruct");
+  assert.match(input.messages[0].content, /Modern Standard Arabic/);
+  assert.equal(input.messages[1].content, "اشرح الجاذبية");
+});
 
-    assert.equal(response.status, 200);
-    assert.equal((await response.json()).text, "مرحباً! كيف يمكنني مساعدتك؟");
-    assert.match(upstreamBody.system, /Modern Standard Arabic/);
-    assert.equal(upstreamBody.model, "claude-haiku-5-5");
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
+test("chat reports when the Workers AI binding is missing", async () => {
+  const response = await worker.fetch(new Request("https://api.example.com/api/chat", {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
+  }), { ALLOWED_ORIGIN: origin });
+
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /Workers AI/);
 });
