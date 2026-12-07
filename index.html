@@ -278,7 +278,7 @@ html.fixed-background body::before,html.fixed-background body::after,html.fixed-
 <header><h1>J.A.R.V.I.S.</h1><span id="fps"></span><button class="ib" id="setBtn">Settings</button><button class="ib" id="histBtn">History</button><button class="ib" id="homeBtn" hidden>Home</button><select class="ib" id="voiceSel" title="Choose voice"></select><button class="ib" id="voiceBtn">Voice: On</button></header>
 <div id="cm" hidden><div class="card"><strong style="letter-spacing:.2em;color:var(--accent)">MY CLASSES</strong><div id="clist"></div><label for="cn">CLASS NAME</label><input id="cn" maxlength="40" placeholder="e.g. Biology 101"><label for="cnotes">NOTES FOR JARVIS (OPTIONAL)</label><textarea id="cnotes" maxlength="800" placeholder="Topics, teacher, exam dates, textbook, what you struggle with..."></textarea><div class="crow"><button class="b" id="cadd" style="padding:10px 16px">Add class</button><button class="ib" id="cclose">Done</button></div></div></div>
 <div id="talk" hidden><button class="ib" id="tclose" style="position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px">End</button><div class="hud" id="torb" style="cursor:pointer;width:min(300px,70vw)" title="Tap to interrupt or resume"><i></i><i></i><i></i><b></b><canvas id="spikes2"></canvas></div><div id="tstat">STANDBY</div><div id="tsub"></div><div id="tyou"></div><div id="ttxt"></div><div id="tbot"></div></div>
-<div id="sm" hidden><div class="card"><strong style="letter-spacing:.2em;color:var(--accent)">SETTINGS</strong><label for="an">ASSISTANT NAME</label><input id="an" maxlength="20" placeholder="Jarvis"><label>COLOUR</label><div class="sw" id="sw"></div><div class="crow"><label for="ac" style="flex:none">CUSTOM</label><input type="color" id="ac" style="width:80px;height:36px;padding:2px"></div><div class="crow"><label for="themeSel" style="flex:1">VISUAL THEME</label><select id="themeSel" class="ib" style="max-width:none"><option value="classic">Classic HUD</option><option value="arc">Iron Man Arc Reactor</option><option value="triangle">Triangular HUD</option><option value="ultron">Ultron Mode</option></select></div><div class="crow"><input type="checkbox" id="fixedBg" style="width:auto;flex:none"><label for="fixedBg" style="flex:1">SOLID BACKGROUND</label><input type="color" id="bgColor" title="Fixed background colour" style="width:48px;height:36px;padding:2px"></div><div style="font-size:12px;color:var(--dim)">Turn off the animated backdrop and choose a fixed colour.</div><div class="crow"><input type="checkbox" id="musicOn" style="width:auto;flex:none"><label for="musicOn" style="flex:1">CHILL AMBIENT MUSIC</label></div><div id="musicStatus" style="font-size:12px;color:var(--dim)">Soft synthesized tones; no audio is downloaded.</div><div class="crow"><input type="checkbox" id="ultraOn" style="width:auto;flex:none"><label for="ultraOn" style="flex:1">ULTRA 4K RENDER (2160P)</label></div>
+<div id="sm" hidden><div class="card"><strong style="letter-spacing:.2em;color:var(--accent)">SETTINGS</strong><label for="an">ASSISTANT NAME</label><input id="an" maxlength="20" placeholder="Jarvis"><label>COLOUR</label><div class="sw" id="sw"></div><div class="crow"><label for="ac" style="flex:none">CUSTOM</label><input type="color" id="ac" style="width:80px;height:36px;padding:2px"></div><div class="crow"><label for="langSel" style="flex:1">VOICE LANGUAGE</label><select id="langSel" class="ib" style="max-width:none"><option value="en-GB">English</option><option value="ar-SA">Arabic - العربية</option></select></div><div class="crow"><label for="voiceStyle" style="flex:1">VOICE STYLE</label><select id="voiceStyle" class="ib" style="max-width:none"><option value="jarvis">J.A.R.V.I.S.-inspired - calm British</option><option value="ironman">Iron Man-inspired - confident</option><option value="ultron">Ultron-inspired - measured synthetic</option></select></div><div id="voiceNotice" style="font-size:12px;color:var(--dim)">Uses built-in device voices, not actor recordings. Arabic voices depend on your device.</div><div class="crow"><label for="themeSel" style="flex:1">VISUAL THEME</label><select id="themeSel" class="ib" style="max-width:none"><option value="classic">Classic HUD</option><option value="arc">Iron Man Arc Reactor</option><option value="triangle">Triangular HUD</option><option value="ultron">Ultron Mode</option></select></div><div class="crow"><input type="checkbox" id="fixedBg" style="width:auto;flex:none"><label for="fixedBg" style="flex:1">SOLID BACKGROUND</label><input type="color" id="bgColor" title="Fixed background colour" style="width:48px;height:36px;padding:2px"></div><div style="font-size:12px;color:var(--dim)">Turn off the animated backdrop and choose a fixed colour.</div><div class="crow"><input type="checkbox" id="musicOn" style="width:auto;flex:none"><label for="musicOn" style="flex:1">CHILL AMBIENT MUSIC</label></div><div id="musicStatus" style="font-size:12px;color:var(--dim)">Soft synthesized tones; no audio is downloaded.</div><div class="crow"><input type="checkbox" id="ultraOn" style="width:auto;flex:none"><label for="ultraOn" style="flex:1">ULTRA 4K RENDER (2160P)</label></div>
 <div class="crow"><input type="checkbox" id="catOn" style="width:auto;flex:none"><label for="catOn" style="flex:1">CUSTOM CROSSHAIR</label></div>
 <div class="crow"><label for="curStyle" style="flex:none">STYLE</label><select id="curStyle" class="ib" style="flex:1;max-width:none"><option value="cat">Cat</option><option value="ret">Red and gold reticle</option></select></div>
 <div class="crow"><button class="ib" id="sreset">Reset</button><button class="b" id="sclose" style="padding:10px 16px">Done</button></div></div></div>
@@ -307,7 +307,6 @@ var MODES={
 "Study plan":["Schedule your prep","Build a realistic day-by-day study plan with short sessions, spaced review and a final self-test. Ask for the exam date and daily time only if missing.","What are you preparing for, and by when?"],
 "Summarize":["Condense your notes","Summarize the pasted notes into key ideas, definitions and likely exam questions. Be concise.","Paste your notes and I will summarize them."]
 };
-var BASE="You are J.A.R.V.I.S., a calm, witty, concise AI study assistant in the style of the Iron Man butler. Speak with dry, understated British wit and impeccable politeness, like a formal butler. Address the user as sir or ma\u2019am regularly unless they give a name or say otherwise. Phrases like at your service, right away, or may I suggest fit naturally. Be accurate, encouraging, and use plain text without markdown symbols. Keep answers fairly short since they are read aloud. Current mode: ";
 var mode="Explain",hist=[],busy=false,voiceOn=true,ac=null,voice=null,started=false;
 var $=function(i){return document.getElementById(i)};
 var log=$("log"),t=$("t"),sendBtn=$("go");
@@ -344,17 +343,33 @@ document.addEventListener("pointerdown",function(){
   try{startChillMusic();if(chillNodes){musicError="";$("musicStatus").textContent="Playing soft synthesized ambient tones."}}
   catch(e){musicError="Could not start music: "+((e&&e.message)||"audio is unavailable");$("musicStatus").textContent=musicError}
 },true);
-var chosen=null;
-function score(v){var n=v.name,s=0;if(!/^en/i.test(v.lang))return -1;if(/en-GB/i.test(v.lang))s+=10;if(/daniel|arthur|oliver|ryan|george|thomas|james|google uk english male|male/i.test(n)&&!/female/i.test(n))s+=8;if(/natural|neural|premium|enhanced/i.test(n))s+=4;if(/female|samantha|karen|kate|serena|fiona|moira|susan|hazel/i.test(n))s-=8;return s}
-function pickVoice(){var v=speechSynthesis.getVoices().filter(function(x){return score(x)>=0});v.sort(function(a,b){return score(b)-score(a)});voice=chosen||v[0]||null;var sel=$("voiceSel");sel.innerHTML="";sel.hidden=!v.length;v.forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent=x.name.replace(/Microsoft |Google /,"")+" ("+x.lang+")";if(x===voice)o.selected=true;sel.appendChild(o)});sel.onchange=function(){chosen=v[sel.value];voice=chosen;say("Booted up. "+AN+" is ready.")}}
+var chosen=null,LANGUAGE="en-GB",VOICE_STYLE="jarvis";
+try{var voicePrefs=JSON.parse(localStorage.getItem("jarvis-settings")||"{}");if(voicePrefs.language==="ar-SA")LANGUAGE="ar-SA";if(["jarvis","ironman","ultron"].indexOf(voicePrefs.voiceStyle)>=0)VOICE_STYLE=voicePrefs.voiceStyle}catch(e){}
+function score(v){
+  var s=0,lang=v.lang||"";
+  if(LANGUAGE==="ar-SA")return /^ar/i.test(lang)?(/ar-SA/i.test(lang)?12:0):-1;
+  if(!/^en/i.test(lang))return -1;
+  if(VOICE_STYLE==="jarvis"&&/en-GB/i.test(lang))s+=12;
+  if(VOICE_STYLE==="ironman"&&/en-US/i.test(lang))s+=12;
+  if(VOICE_STYLE==="ultron"&&/en-US/i.test(lang))s+=5;
+  return s
+}
+function pickVoice(){
+  var v=speechSynthesis.getVoices().filter(function(x){return score(x)>=0});
+  v.sort(function(a,b){return score(b)-score(a)});
+  voice=chosen&&v.indexOf(chosen)>=0?chosen:v[0]||null;
+  var sel=$("voiceSel");sel.innerHTML="";sel.hidden=!v.length;
+  v.forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent=x.name.replace(/Microsoft |Google /,"")+" ("+x.lang+")";if(x===voice)o.selected=true;sel.appendChild(o)});
+  sel.onchange=function(){chosen=v[sel.value];voice=chosen;say(LANGUAGE==="ar-SA"?"تم اختيار الصوت.":"Voice selected.")}
+}
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(txt){if(!voiceOn||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();tone(740,1100,0.12,"sine",0.04);var u=new SpeechSynthesisUtterance(txt.slice(0,600)),my=++sid;if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";u.rate=0.92;u.pitch=0.85;u.onboundary=function(){bump=1};u.onend=u.onerror=function(){if(my===sid){speaking=false;if(talkOn)setTimeout(listen,350)}};speaking=true;if(talkOn)tstat("SPEAKING","Tap the orb to interrupt");sayT=performance.now();speechSynthesis.speak(u)}catch(e){speaking=false}}
+function say(txt){if(!voiceOn||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();tone(740,1100,0.12,"sine",0.04);var styles={jarvis:{rate:.92,pitch:.85},ironman:{rate:1.02,pitch:.98},ultron:{rate:.86,pitch:.68}},style=styles[VOICE_STYLE]||styles.jarvis,u=new SpeechSynthesisUtterance(txt.slice(0,600)),my=++sid;if(voice)u.voice=voice;u.lang=voice?voice.lang:LANGUAGE;u.rate=style.rate;u.pitch=style.pitch;u.onboundary=function(){bump=1};u.onend=u.onerror=function(){if(my===sid){speaking=false;if(talkOn)setTimeout(listen,350)}};speaking=true;if(talkOn)tstat("SPEAKING","Tap the orb to interrupt");sayT=performance.now();speechSynthesis.speak(u)}catch(e){speaking=false}}
 
 /* ---------- settings ---------- */
 var DEF_NAME="Jarvis",DEF_COL="#38d3ff",DEF_BG="#080b1b",AN=DEF_NAME,AC=null,BG=DEF_BG,THEME="classic",solidBg=false,musicOn=false,SWC=["#38d3ff","#ffb81c","#ff4d4d","#3dff9a","#b08cff","#ff6fb5","#ff8a3d"];
-try{var sv=JSON.parse(localStorage.getItem("jarvis-settings")||"{}");if(sv.name)AN=String(sv.name).slice(0,20);if(/^#[0-9a-f]{6}$/i.test(sv.color||""))AC=sv.color;if(/^#[0-9a-f]{6}$/i.test(sv.background||""))BG=sv.background;if(sv.theme==="arc"||sv.theme==="triangle"||sv.theme==="ultron")THEME=sv.theme;solidBg=sv.solidBg===true;musicOn=sv.music===true}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("jarvis-settings")||"{}");if(sv.name)AN=String(sv.name).slice(0,20);if(/^#[0-9a-f]{6}$/i.test(sv.color||""))AC=sv.color;if(/^#[0-9a-f]{6}$/i.test(sv.background||""))BG=sv.background;if(sv.theme==="arc"||sv.theme==="triangle"||sv.theme==="ultron")THEME=sv.theme;if(sv.language==="ar-SA")LANGUAGE="ar-SA";if(["jarvis","ironman","ultron"].indexOf(sv.voiceStyle)>=0)VOICE_STYLE=sv.voiceStyle;solidBg=sv.solidBg===true;musicOn=sv.music===true}catch(e){}
 function disp(){return AN===DEF_NAME?"J.A.R.V.I.S.":AN.toUpperCase()}
-function saveSet(){try{localStorage.setItem("jarvis-settings",JSON.stringify({name:AN===DEF_NAME?"":AN,color:AC,theme:THEME,music:musicOn,solidBg:solidBg,background:BG}))}catch(e){}}
+function saveSet(){try{localStorage.setItem("jarvis-settings",JSON.stringify({name:AN===DEF_NAME?"":AN,color:AC,theme:THEME,music:musicOn,solidBg:solidBg,background:BG,language:LANGUAGE,voiceStyle:VOICE_STYLE}))}catch(e){}}
 function applySet(){
   var r=document.documentElement.style,d=disp();
   document.documentElement.classList.toggle("arc-reactor",THEME==="arc");
@@ -369,6 +384,8 @@ function applySet(){
   $("bsub").textContent=AN===DEF_NAME?"Just A Rather Very Intelligent Study-assistant":"Your personal study assistant";
   [].forEach.call($("sw").children,function(b){b.className=b.dataset.c===(AC||DEF_COL)?"on":""});
   $("ac").value=AC||DEF_COL;
+  $("langSel").value=LANGUAGE;
+  $("voiceStyle").value=VOICE_STYLE;
   $("themeSel").value=THEME;
   $("fixedBg").checked=solidBg;
   $("bgColor").value=BG;
@@ -382,6 +399,8 @@ $("sclose").onclick=function(){openSM(false)};
 $("sm").onclick=function(e){if(e.target===$("sm"))openSM(false)};
 $("an").oninput=function(){AN=$("an").value.trim().slice(0,20)||DEF_NAME;saveSet();applySet()};
 $("ac").oninput=function(){AC=$("ac").value;saveSet();applySet()};
+$("langSel").onchange=function(){LANGUAGE=this.value==="ar-SA"?"ar-SA":"en-GB";chosen=null;pickVoice();saveSet();applySet()};
+$("voiceStyle").onchange=function(){VOICE_STYLE=["jarvis","ironman","ultron"].indexOf(this.value)>=0?this.value:"jarvis";chosen=null;pickVoice();saveSet();applySet()};
 $("fixedBg").onchange=function(){solidBg=this.checked;saveSet();applySet()};
 $("bgColor").oninput=function(){BG=this.value;saveSet();applySet()};
 $("themeSel").onchange=function(){THEME=this.value==="arc"?"arc":this.value==="triangle"?"triangle":this.value==="ultron"?"ultron":"classic";saveSet();applySet()};
@@ -412,7 +431,7 @@ function openTalk(fresh){
   if(!dict&&!SR){talkOn=false;tstat("VOICE INPUT UNAVAILABLE","This browser or view cannot listen. Try Chrome, Edge or Safari, or use the text chat.");return}
   talkOn=true;tstat("ONLINE","");
   if(dict){heard=onHeard;dEnd=onEnd;startDict()}
-  if("speechSynthesis" in window)say("Voice mode engaged. I am listening.");else setTimeout(listen,300)
+  if("speechSynthesis" in window)say(LANGUAGE==="ar-SA"?"تم تفعيل المحادثة الصوتية. أنا أستمع.":"Voice mode engaged. I am listening.");else setTimeout(listen,300)
 }
 function closeTalk(){
   talkOn=false;listening=false;clearTimeout(silT);heard=null;dEnd=null;dictLive=false;
@@ -425,7 +444,7 @@ function listen(){
   buf="";$("ttxt").textContent="";ignoreUntil=performance.now()+700;listening=true;tstat("LISTENING","Speak now");
   if(dict){if(!dictLive)startDict();return}
   try{
-    rec=new SR();rec.lang=/^en/i.test(navigator.language)?navigator.language:"en-US";rec.interimResults=true;rec.continuous=false;
+    rec=new SR();rec.lang=LANGUAGE==="ar-SA"?"ar-SA":navigator.language&&/^en/i.test(navigator.language)?navigator.language:"en-US";rec.interimResults=true;rec.continuous=false;
     rec.onresult=function(ev){var s="",fin=false;for(var i=0;i<ev.results.length;i++){s+=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin=true}onHeard(s,fin,true)};
     rec.onerror=function(ev){if(ev.error!=="no-speech"&&ev.error!=="aborted"){fatal=true;listening=false;tstat("MIC BLOCKED","Allow microphone access, then tap the orb.")}};
     rec.onend=onEnd;rec.start()
@@ -709,27 +728,43 @@ renderClasses();renderHist();
 
 /* ---------- chat ---------- */
 function add(cls,txt){var d=document.createElement("div");d.className="m "+cls;d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+var aiEndpoint="",aiConfigError="";
+var aiConfigReady=(async function(){
+  try{
+    var configResponse=await fetch("./api-config.json?v="+Date.now(),{cache:"no-store"});
+    if(!configResponse.ok)throw new Error("Could not load AI backend settings.");
+    var config=await configResponse.json();
+    if(!config.url){aiConfigError="AI answers are not enabled yet. The site owner must configure the backend secrets and run the Deploy AI backend workflow.";return false}
+    var endpoint=new URL(config.url,location.href);
+    if(endpoint.protocol!=="https:"||!endpoint.hostname.endsWith(".workers.dev")||!endpoint.pathname.endsWith("/api/chat"))throw new Error("AI backend URL is invalid.");
+    aiEndpoint=endpoint.href;return true
+  }catch(e){aiConfigError=(e&&e.message)||"Could not load AI backend settings.";return false}
+})();
 async function send(){
   var q=t.value.trim();if(!q||busy)return;
   t.value="";t.style.height="auto";add("u",q);hist.push({role:"user",content:q});blip();
   busy=true;sendBtn.disabled=true;var out=add("a","");out.classList.add("think");
   try{
-    var sample=await claude.use("sample");
-    if(!sample){out.textContent="Sample access is unavailable in this view. Open the page signed in to claude.ai.";hist.pop();return}
-    var cc=classes.find(function(x){return x.id===curClass}),ctxt=cc?" The student is studying the class "+cc.name+"."+(cc.notes?" Notes from the student about this class: "+cc.notes:"")+" Tailor explanations, examples and terminology to this class.":"";
-    var msgs=[{role:"user",content:BASE.replace("J.A.R.V.I.S.",AN)+mode+". "+MODES[mode][1]+ctxt+(talkOn?" The student is talking to you by voice, so answer in at most three short spoken sentences and end with a brief follow-up.":"")+" Reply Understood. to confirm."},{role:"assistant",content:"Understood."}].concat(hist.slice(-16));
-    var r=await sample(msgs,{cache:false,onText:function(x){out.textContent=x.text;log.scrollTop=log.scrollHeight}});
-    out.textContent=r.text;hist.push({role:"assistant",content:r.text});saveCur();if(talkOn)$("tbot").textContent=r.text;say(r.text);
+    if(!await aiConfigReady)throw new Error(aiConfigError);
+    var cc=classes.find(function(x){return x.id===curClass});
+    var response=await fetch(aiEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:mode,assistantName:AN,language:LANGUAGE==="ar-SA"?"ar":"en",talk:talkOn,classInfo:cc?{name:cc.name,notes:cc.notes||""}:null,messages:hist.slice(-16)})});
+    var result=await response.json();
+    if(!response.ok)throw new Error(result.error||"The AI service could not answer. Please try again.");
+    if(typeof result.text!=="string"||!result.text.trim())throw new Error("The AI service returned an empty answer. Please try again.");
+    out.textContent=result.text;hist.push({role:"assistant",content:result.text});saveCur();if(talkOn)$("tbot").textContent=result.text;say(result.text);
   }catch(e){
-    out.textContent=(e&&e.code==="not_granted")?"Access was declined, so I cannot answer. Reload to be asked again.":(e&&e.code==="rate_limited")?"Rate limit reached. Give me a moment.":"Systems fault: "+((e&&e.message)||"unknown error");
+    var errorMessage=(e&&e.message)||"unknown error";
+    out.textContent="Systems fault: "+errorMessage;
+    if(talkOn){$("tbot").textContent=errorMessage;if(!aiEndpoint)fatal=true;say(errorMessage)}
     hist.pop();
-  }finally{busy=false;sendBtn.disabled=false;if(talkOn){$("ttxt").textContent="";tstat(speaking?"SPEAKING":"READY","");if(!speaking)setTimeout(listen,600)}}
+  }finally{busy=false;sendBtn.disabled=false;if(talkOn){$("ttxt").textContent="";tstat(fatal?"AI BACKEND NOT READY":speaking?"SPEAKING":"READY",fatal?"Backend setup is required.":"");if(!speaking&&!fatal)setTimeout(listen,600)}}
 }
 $("f").onsubmit=function(e){e.preventDefault();send()};
 t.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
 t.addEventListener("input",function(){t.style.height="auto";t.style.height=Math.min(t.scrollHeight,140)+"px"});
 (async function(){
   try{
+    if(!window.claude||typeof claude.use!=="function")return;
     var d=await claude.use("dictation");if(!d)return;
     var mic=$("mic");mic.hidden=false;
     dict=d;d.onFinal(function(x){if(heard)heard(x.text,true);else t.value=(t.value?t.value+" ":"")+x.text});if(d.onPartial)d.onPartial(function(x){if(heard)heard(x.text,false)});
