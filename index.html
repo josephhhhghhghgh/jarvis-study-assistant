@@ -360,7 +360,7 @@ $("sclose").onclick=function(){openSM(false)};
 $("sm").onclick=function(e){if(e.target===$("sm"))openSM(false)};
 $("an").oninput=function(){AN=$("an").value.trim().slice(0,20)||DEF_NAME;saveSet();applySet()};
 $("ac").oninput=function(){AC=$("ac").value;saveSet();applySet()};
-$("themeSel").onchange=function(){THEME=this.value==="arc"?"arc":"classic";saveSet();applySet()};
+$("themeSel").onchange=function(){THEME=this.value==="arc"?"arc":this.value==="triangle"?"triangle":"classic";saveSet();applySet()};
 $("musicOn").onchange=function(){
   musicOn=this.checked;
   musicError="";
