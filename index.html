@@ -203,8 +203,8 @@ select.ib option{background:var(--panel);color:var(--text)}
 .triangle-theme #aur i:nth-child(1){background:#526bff}
 .triangle-theme #aur i:nth-child(2){background:#20c6dc}
 .triangle-theme #aur i:nth-child(3){background:#a98bff}
-.triangle-theme .a{border-left-color:#8feaff}
-.triangle-theme .u{border-color:#596cc5}
+.triangle-theme .a{border-left-color:var(--accent)}
+.triangle-theme .u{border-color:color-mix(in srgb,var(--accent) 45%,#596cc5)}
 #bootlog{margin:0;min-height:104px;text-align:left;font-size:12px;line-height:1.6;color:var(--accent)}
 .tile{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel));backdrop-filter:blur(6px)}
 .tile::before,.tile::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--accent)}
@@ -237,12 +237,14 @@ textarea:focus{outline:2px solid var(--accent)}
 .b{background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:0 16px;font-weight:700}
 .b:disabled{opacity:.5}
 #mic{background:transparent;color:var(--accent);border:1px solid var(--line)}
-.triangle-theme .hud i{border-radius:0;clip-path:polygon(50% 2%,98% 94%,2% 94%);filter:drop-shadow(0 0 8px #8feaff)}
-.triangle-theme .hud i:nth-child(1){inset:0;border:2px dashed #8feaff;opacity:.95;background:linear-gradient(155deg,rgba(143,234,255,.2),transparent 52%);-webkit-mask:none;mask:none}
-.triangle-theme .hud i:nth-child(2){inset:13%;border:3px solid #a98bff;opacity:.95;background:linear-gradient(25deg,rgba(82,107,255,.2),transparent 60%);-webkit-mask:none;mask:none}
-.triangle-theme .hud i:nth-child(3){inset:28%;border:3px dotted #20c6dc;background:transparent}
-.triangle-theme .hud b{width:28%;border-radius:0;clip-path:polygon(50% 3%,97% 93%,3% 93%);background:radial-gradient(circle at 50% 42%,#fff 0 8%,#bdfaff 18%,#52d5ef 36%,#3b5fd2 64%,rgba(36,55,140,.45) 76%,transparent 80%);box-shadow:0 0 26px #8feaff,0 0 70px rgba(82,107,255,.85)}
-.triangle-theme .hud b::after{inset:-36%;border:2px solid #a98bff;border-radius:0;clip-path:polygon(50% 3%,97% 93%,3% 93%);box-shadow:0 0 14px #8feaff,0 0 34px rgba(169,139,255,.8)}
+.triangle-theme .hud i{border-radius:0;clip-path:polygon(50% 2%,98% 94%,2% 94%);filter:drop-shadow(0 0 8px var(--accent))}
+.triangle-theme .hud i:nth-child(1){inset:0;border:2px dashed color-mix(in srgb,var(--accent) 80%,#fff);opacity:.95;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 20%,transparent),transparent 52%);-webkit-mask:none;mask:none}
+.triangle-theme .hud i:nth-child(2){inset:13%;border:3px solid color-mix(in srgb,var(--accent) 55%,#a98bff);opacity:.95;background:linear-gradient(25deg,color-mix(in srgb,var(--accent) 20%,transparent),transparent 60%);-webkit-mask:none;mask:none}
+.triangle-theme .hud i:nth-child(3){inset:28%;border:3px dotted color-mix(in srgb,var(--accent) 55%,#20c6dc);background:transparent}
+.triangle-theme .hud b{width:28%;border-radius:0;clip-path:polygon(50% 3%,97% 93%,3% 93%);background:radial-gradient(circle at 50% 42%,#fff 0 8%,#bdfaff 18%,#52d5ef 36%,#3b5fd2 64%,rgba(36,55,140,.45) 76%,transparent 80%);box-shadow:0 0 26px var(--accent),0 0 70px color-mix(in srgb,var(--accent) 75%,#526bff)}
+.triangle-theme .hud b::after{inset:-36%;border:2px solid color-mix(in srgb,var(--accent) 55%,#a98bff);border-radius:0;clip-path:polygon(50% 3%,97% 93%,3% 93%);box-shadow:0 0 14px var(--accent),0 0 34px color-mix(in srgb,var(--accent) 60%,#a98bff)}
+html.fixed-background body{background:var(--fixed-bg)!important}
+html.fixed-background body::before,html.fixed-background body::after,html.fixed-background #bg,html.fixed-background #aur{display:none}
 </style>
 </head>
 <body>
@@ -261,7 +263,7 @@ textarea:focus{outline:2px solid var(--accent)}
 <header><h1>J.A.R.V.I.S.</h1><span id="fps"></span><button class="ib" id="setBtn">Settings</button><button class="ib" id="histBtn">History</button><button class="ib" id="homeBtn" hidden>Home</button><select class="ib" id="voiceSel" title="Choose voice"></select><button class="ib" id="voiceBtn">Voice: On</button></header>
 <div id="cm" hidden><div class="card"><strong style="letter-spacing:.2em;color:var(--accent)">MY CLASSES</strong><div id="clist"></div><label for="cn">CLASS NAME</label><input id="cn" maxlength="40" placeholder="e.g. Biology 101"><label for="cnotes">NOTES FOR JARVIS (OPTIONAL)</label><textarea id="cnotes" maxlength="800" placeholder="Topics, teacher, exam dates, textbook, what you struggle with..."></textarea><div class="crow"><button class="b" id="cadd" style="padding:10px 16px">Add class</button><button class="ib" id="cclose">Done</button></div></div></div>
 <div id="talk" hidden><button class="ib" id="tclose" style="position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px">End</button><div class="hud" id="torb" style="cursor:pointer;width:min(300px,70vw)" title="Tap to interrupt or resume"><i></i><i></i><i></i><b></b><canvas id="spikes2"></canvas></div><div id="tstat">STANDBY</div><div id="tsub"></div><div id="tyou"></div><div id="ttxt"></div><div id="tbot"></div></div>
-<div id="sm" hidden><div class="card"><strong style="letter-spacing:.2em;color:var(--accent)">SETTINGS</strong><label for="an">ASSISTANT NAME</label><input id="an" maxlength="20" placeholder="Jarvis"><label>COLOUR</label><div class="sw" id="sw"></div><div class="crow"><label for="ac" style="flex:none">CUSTOM</label><input type="color" id="ac" style="width:80px;height:36px;padding:2px"></div><div class="crow"><label for="themeSel" style="flex:1">VISUAL THEME</label><select id="themeSel" class="ib" style="max-width:none"><option value="classic">Classic HUD</option><option value="arc">Iron Man Arc Reactor</option><option value="triangle">Triangular HUD</option></select></div><div class="crow"><input type="checkbox" id="musicOn" style="width:auto;flex:none"><label for="musicOn" style="flex:1">CHILL AMBIENT MUSIC</label></div><div id="musicStatus" style="font-size:12px;color:var(--dim)">Soft synthesized tones; no audio is downloaded.</div><div class="crow"><input type="checkbox" id="ultraOn" style="width:auto;flex:none"><label for="ultraOn" style="flex:1">ULTRA 4K RENDER (2160P)</label></div>
+<div id="sm" hidden><div class="card"><strong style="letter-spacing:.2em;color:var(--accent)">SETTINGS</strong><label for="an">ASSISTANT NAME</label><input id="an" maxlength="20" placeholder="Jarvis"><label>COLOUR</label><div class="sw" id="sw"></div><div class="crow"><label for="ac" style="flex:none">CUSTOM</label><input type="color" id="ac" style="width:80px;height:36px;padding:2px"></div><div class="crow"><label for="themeSel" style="flex:1">VISUAL THEME</label><select id="themeSel" class="ib" style="max-width:none"><option value="classic">Classic HUD</option><option value="arc">Iron Man Arc Reactor</option><option value="triangle">Triangular HUD</option></select></div><div class="crow"><input type="checkbox" id="fixedBg" style="width:auto;flex:none"><label for="fixedBg" style="flex:1">SOLID BACKGROUND</label><input type="color" id="bgColor" title="Fixed background colour" style="width:48px;height:36px;padding:2px"></div><div style="font-size:12px;color:var(--dim)">Turn off the animated backdrop and choose a fixed colour.</div><div class="crow"><input type="checkbox" id="musicOn" style="width:auto;flex:none"><label for="musicOn" style="flex:1">CHILL AMBIENT MUSIC</label></div><div id="musicStatus" style="font-size:12px;color:var(--dim)">Soft synthesized tones; no audio is downloaded.</div><div class="crow"><input type="checkbox" id="ultraOn" style="width:auto;flex:none"><label for="ultraOn" style="flex:1">ULTRA 4K RENDER (2160P)</label></div>
 <div class="crow"><input type="checkbox" id="catOn" style="width:auto;flex:none"><label for="catOn" style="flex:1">CUSTOM CROSSHAIR</label></div>
 <div class="crow"><label for="curStyle" style="flex:none">STYLE</label><select id="curStyle" class="ib" style="flex:1;max-width:none"><option value="cat">Cat</option><option value="ret">Red and gold reticle</option></select></div>
 <div class="crow"><button class="ib" id="sreset">Reset</button><button class="b" id="sclose" style="padding:10px 16px">Done</button></div></div></div>
@@ -334,15 +336,17 @@ if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 function say(txt){if(!voiceOn||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();tone(740,1100,0.12,"sine",0.04);var u=new SpeechSynthesisUtterance(txt.slice(0,600)),my=++sid;if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";u.rate=0.92;u.pitch=0.85;u.onboundary=function(){bump=1};u.onend=u.onerror=function(){if(my===sid){speaking=false;if(talkOn)setTimeout(listen,350)}};speaking=true;if(talkOn)tstat("SPEAKING","Tap the orb to interrupt");sayT=performance.now();speechSynthesis.speak(u)}catch(e){speaking=false}}
 
 /* ---------- settings ---------- */
-var DEF_NAME="Jarvis",DEF_COL="#38d3ff",AN=DEF_NAME,AC=null,THEME="classic",musicOn=false,SWC=["#38d3ff","#ffb81c","#ff4d4d","#3dff9a","#b08cff","#ff6fb5","#ff8a3d"];
-try{var sv=JSON.parse(localStorage.getItem("jarvis-settings")||"{}");if(sv.name)AN=String(sv.name).slice(0,20);if(/^#[0-9a-f]{6}$/i.test(sv.color||""))AC=sv.color;if(sv.theme==="arc"||sv.theme==="triangle")THEME=sv.theme;musicOn=sv.music===true}catch(e){}
+var DEF_NAME="Jarvis",DEF_COL="#38d3ff",DEF_BG="#080b1b",AN=DEF_NAME,AC=null,BG=DEF_BG,THEME="classic",solidBg=false,musicOn=false,SWC=["#38d3ff","#ffb81c","#ff4d4d","#3dff9a","#b08cff","#ff6fb5","#ff8a3d"];
+try{var sv=JSON.parse(localStorage.getItem("jarvis-settings")||"{}");if(sv.name)AN=String(sv.name).slice(0,20);if(/^#[0-9a-f]{6}$/i.test(sv.color||""))AC=sv.color;if(/^#[0-9a-f]{6}$/i.test(sv.background||""))BG=sv.background;if(sv.theme==="arc"||sv.theme==="triangle")THEME=sv.theme;solidBg=sv.solidBg===true;musicOn=sv.music===true}catch(e){}
 function disp(){return AN===DEF_NAME?"J.A.R.V.I.S.":AN.toUpperCase()}
-function saveSet(){try{localStorage.setItem("jarvis-settings",JSON.stringify({name:AN===DEF_NAME?"":AN,color:AC,theme:THEME,music:musicOn}))}catch(e){}}
+function saveSet(){try{localStorage.setItem("jarvis-settings",JSON.stringify({name:AN===DEF_NAME?"":AN,color:AC,theme:THEME,music:musicOn,solidBg:solidBg,background:BG}))}catch(e){}}
 function applySet(){
   var r=document.documentElement.style,d=disp();
   document.documentElement.classList.toggle("arc-reactor",THEME==="arc");
   document.documentElement.classList.toggle("triangle-theme",THEME==="triangle");
-  if(AC&&THEME==="classic"){r.setProperty("--accent",AC);r.setProperty("--line","color-mix(in srgb,"+AC+" 45%,var(--bg))")}else{r.removeProperty("--accent");r.removeProperty("--line")}
+  document.documentElement.classList.toggle("fixed-background",solidBg);
+  r.setProperty("--fixed-bg",BG);
+  if(AC&&THEME!=="arc"){r.setProperty("--accent",AC);r.setProperty("--line","color-mix(in srgb,"+AC+" 45%,var(--bg))")}else{r.removeProperty("--accent");r.removeProperty("--line")}
   document.title=d+" Study Assistant";
   document.querySelector("header h1").textContent=d;
   $("bname").textContent=d;
@@ -350,6 +354,8 @@ function applySet(){
   [].forEach.call($("sw").children,function(b){b.className=b.dataset.c===(AC||DEF_COL)?"on":""});
   $("ac").value=AC||DEF_COL;
   $("themeSel").value=THEME;
+  $("fixedBg").checked=solidBg;
+  $("bgColor").value=BG;
   $("musicOn").checked=musicOn;
   $("musicStatus").textContent=musicError|| (musicOn?(chillNodes?"Playing soft synthesized ambient tones.":"Saved on; tap or click to start playback."):"Soft synthesized tones; no audio is downloaded.");
 }
@@ -360,6 +366,8 @@ $("sclose").onclick=function(){openSM(false)};
 $("sm").onclick=function(e){if(e.target===$("sm"))openSM(false)};
 $("an").oninput=function(){AN=$("an").value.trim().slice(0,20)||DEF_NAME;saveSet();applySet()};
 $("ac").oninput=function(){AC=$("ac").value;saveSet();applySet()};
+$("fixedBg").onchange=function(){solidBg=this.checked;saveSet();applySet()};
+$("bgColor").oninput=function(){BG=this.value;saveSet();applySet()};
 $("themeSel").onchange=function(){THEME=this.value==="arc"?"arc":this.value==="triangle"?"triangle":"classic";saveSet();applySet()};
 $("musicOn").onchange=function(){
   musicOn=this.checked;
@@ -370,7 +378,7 @@ $("musicOn").onchange=function(){
   }else stopChillMusic();
   saveSet();applySet();
 };
-$("sreset").onclick=function(){AN=DEF_NAME;AC=null;THEME="classic";musicOn=false;musicError="";$("an").value="";stopChillMusic();saveSet();applySet()};
+$("sreset").onclick=function(){AN=DEF_NAME;AC=null;BG=DEF_BG;THEME="classic";solidBg=false;musicOn=false;musicError="";$("an").value="";stopChillMusic();saveSet();applySet()};
 applySet();
 
 /* ---------- talk mode ---------- */
