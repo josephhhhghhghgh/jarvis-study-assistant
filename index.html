@@ -504,6 +504,7 @@ $("boot").onclick=function(){
   var bl=$("bootlog");BL.forEach(function(l,i){setTimeout(function(){bl.textContent+=l+"\n";blip()},350+i*450)});
   setTimeout(function(){$("boot").classList.add("off");say("Booted up. "+AN+" is ready. "+greeting()+", how may I assist with your studies today?")},2900)
 };
+setTimeout(function(){if(!started)$("boot").onclick()},1200);
 var tl=$("tiles");
 Object.keys(MODES).forEach(function(k){var b=document.createElement("button");b.className="tile";b.innerHTML="<strong></strong><span></span>";b.children[0].textContent=k.toUpperCase();b.children[1].textContent=MODES[k][0];b.onclick=function(){blip();hist=[];cur=null;log.textContent="";openChat(k,true)};tl.appendChild(b)});
 var tb=document.createElement("button");tb.className="tile";tb.innerHTML="<strong></strong><span></span>";tb.children[0].textContent="TALK";tb.children[1].textContent="Hands-free voice conversation";tb.onclick=function(){blip();openTalk(true)};tl.appendChild(tb);
